@@ -5,6 +5,15 @@
 "About" = "O aplikaci";
 
 /* No comment provided by engineer. */
+"Allowed: U L D R Z u d ? *" = "Allowed: U L D R Z u d ? *";
+
+/* No comment provided by engineer. */
+"Any gesture sequence" = "Any gesture sequence";
+
+/* No comment provided by engineer. */
+"Any single gesture" = "Any single gesture";
+
+/* No comment provided by engineer. */
 "AppleScript" = "AppleScript";
 
 /* No comment provided by engineer. */
@@ -56,6 +65,9 @@
 "If it's already enabled but gestures aren't working properly, please re-open MacGesture." = "Pokud je již povolení aktivní, ale gesta nefungují správně, spusťte prosím aplikaci znovu.";
 
 /* No comment provided by engineer. */
+"Left Button" = "Left Button";
+
+/* No comment provided by engineer. */
 "Loading…" = "Načítání…";
 
 /* No comment provided by engineer. */
@@ -63,6 +75,18 @@
 
 /* No comment provided by engineer. */
 "MacGesture processes your mouse events, thus requires the Accessibility permission to work properly" = "MacGesture zpracovává vaše pohyby myší a proto vyžaduje oprávnění k Usnadněnému přístupu";
+
+/* No comment provided by engineer. */
+"Move Down" = "Move Down";
+
+/* No comment provided by engineer. */
+"Move Left" = "Move Left";
+
+/* No comment provided by engineer. */
+"Move Right" = "Move Right";
+
+/* No comment provided by engineer. */
+"Move Up" = "Move Up";
 
 /* No comment provided by engineer. */
 "New AppleScript" = "Nový AppleScript";
@@ -114,3 +138,9 @@
 
 /* No comment provided by engineer. */
 "Welcome to MacGesture! 🎉" = "Vítejte v MacGesture! 🎉";
+
+/* No comment provided by engineer. */
+"Wheel Down" = "Wheel Down";
+
+/* No comment provided by engineer. */
+"Wheel Up" = "Wheel Up";

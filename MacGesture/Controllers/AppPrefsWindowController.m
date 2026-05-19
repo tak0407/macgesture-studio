@@ -918,6 +918,10 @@ static NSString *currentScriptId = nil;
         textField.bezeled = NO;
         textField.drawsBackground = NO;
         textField.stringValue = stringValue;
+        if (thisColumn == 1) {
+            textField.placeholderString = @"ULDRZud?*";
+            textField.toolTip = [self gestureHelpTextForGesture:stringValue];
+        }
         textField.enabled = isEnabled;
         textField.identifier = column.identifier;
         textField.delegate = self;
@@ -981,6 +985,36 @@ static NSString *currentScriptId = nil;
     }
 
     return result;
+}
+
+- (NSString *)gestureHelpTextForGesture:(NSString *)gesture {
+    NSDictionary<NSString *, NSString *> *gestureDescriptions = @{
+        @"U": NSLocalizedString(@"Move Up", nil),
+        @"L": NSLocalizedString(@"Move Left", nil),
+        @"D": NSLocalizedString(@"Move Down", nil),
+        @"R": NSLocalizedString(@"Move Right", nil),
+        @"Z": NSLocalizedString(@"Left Button", nil),
+        @"u": NSLocalizedString(@"Wheel Up", nil),
+        @"d": NSLocalizedString(@"Wheel Down", nil),
+        @"?": NSLocalizedString(@"Any single gesture", nil),
+        @"*": NSLocalizedString(@"Any gesture sequence", nil),
+    };
+
+    NSMutableArray<NSString *> *parts = [NSMutableArray array];
+    for (NSUInteger i = 0; i < gesture.length; i++) {
+        NSString *token = [gesture substringWithRange:NSMakeRange(i, 1)];
+        NSString *description = gestureDescriptions[token];
+        if (description) {
+            [parts addObject:[NSString stringWithFormat:@"%@: %@", token, description]];
+        }
+    }
+
+    NSString *syntax = NSLocalizedString(@"Allowed: U L D R Z u d ? *", nil);
+    if (parts.count == 0) {
+        return syntax;
+    }
+
+    return [NSString stringWithFormat:@"%@\n%@", [parts componentsJoinedByString:@"\n"], syntax];
 }
 
 - (NSView *)tableViewForAppleScriptsColumn:(NSTableColumn *)column row:(NSInteger)row {
