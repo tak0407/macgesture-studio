@@ -8,6 +8,9 @@
 "Allowed: U L D R Z u d ? *" = "Allowed: U L D R Z u d ? *";
 
 /* No comment provided by engineer. */
+"Any" = "Any";
+
+/* No comment provided by engineer. */
 "Any gesture sequence" = "Any gesture sequence";
 
 /* No comment provided by engineer. */
@@ -26,13 +29,43 @@
 "Bottom Right" = "右下方";
 
 /* No comment provided by engineer. */
+"Build Gesture" = "Build Gesture";
+
+/* No comment provided by engineer. */
 "Center" = "中央";
 
 /* No comment provided by engineer. */
 "Chinese" = "中文";
 
 /* No comment provided by engineer. */
+"Clear" = "Clear";
+
+/* No comment provided by engineer. */
+"Clear gesture" = "Clear gesture";
+
+/* No comment provided by engineer. */
+"Current:" = "Current:";
+
+/* No comment provided by engineer. */
 "Czech" = "捷克语";
+
+/* No comment provided by engineer. */
+"Delete" = "Delete";
+
+/* No comment provided by engineer. */
+"Delete last gesture step" = "Delete last gesture step";
+
+/* No comment provided by engineer. */
+"Done" = "Done";
+
+/* No comment provided by engineer. */
+"Drag a gesture here" = "Drag a gesture here";
+
+/* No comment provided by engineer. */
+"Edit" = "Edit";
+
+/* No comment provided by engineer. */
+"Edit gesture visually" = "Edit gesture visually";
 
 /* No comment provided by engineer. */
 "Edit in External Editor" = "在外部编辑器中编辑";
@@ -92,6 +125,9 @@
 "New AppleScript" = "新的 AppleScript";
 
 /* No comment provided by engineer. */
+"No gesture" = "No gesture";
+
+/* No comment provided by engineer. */
 "OK" = "确定";
 
 /* No comment provided by engineer. */
@@ -107,10 +143,22 @@
 "Please select an AppleScript first!" = "请先选择一个 AppleScript！";
 
 /* No comment provided by engineer. */
+"Record" = "Record";
+
+/* No comment provided by engineer. */
+"Record Gesture" = "Record Gesture";
+
+/* No comment provided by engineer. */
+"Record gesture with the mouse" = "Record gesture with the mouse";
+
+/* No comment provided by engineer. */
 "Reset Size" = "重置大小";
 
 /* No comment provided by engineer. */
 "Restart MacGesture to take effect" = "重新启动 MacGesture 后生效";
+
+/* No comment provided by engineer. */
+"Sequence" = "Sequence";
 
 /* No comment provided by engineer. */
 "Skip" = "跳过";

@@ -25,11 +25,18 @@ static NSTimeInterval lastMouseWheelEventTime = 0;
 static BOOL eventTriggered;
 static NSUserDefaults *defaults;
 
+static BOOL isRunningTests(void) {
+    return [NSProcessInfo processInfo].environment[@"XCTestConfigurationFilePath"] != nil;
+}
+
 + (AppDelegate *)appDelegate {
     return (AppDelegate *) [[NSApplication sharedApplication] delegate];
 }
 
 - (void)applicationDidFinishLaunching:(NSNotification *)notification {
+    if (isRunningTests()) {
+        return;
+    }
 
     defaults = [NSUserDefaults standardUserDefaults];
     NSBundle *bundle = [NSBundle mainBundle];
@@ -240,6 +247,10 @@ static NSUserDefaults *defaults;
 }
 
 - (void)applicationDidBecomeActive:(NSNotification *)notification {
+    if (isRunningTests()) {
+        return;
+    }
+
     // This event can be triggered when switching desktops in Sierra. See BUG #37
     if ((![defaults boolForKey:@"openPrefOnStartup"]
          && ![defaults boolForKey:@"showIconInStatusBar"])

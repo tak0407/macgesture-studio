@@ -4,13 +4,12 @@
 //
 
 #import "BlockAllowFilter.h"
+#import "MacGesture-Swift.h"
 
-#define KEY_BLOCK_LIST @"filterBlackList"
-#define KEY_ALLOW_LIST @"filterWhiteList"
-#define KEY_IS_IN_ALLOW_MODE @"filterIsInWhiteMode"
 static BlockAllowFilter *filterSingle;
 
 @implementation BlockAllowFilter {
+    MGBlockAllowFilterStore *_store;
 }
 
 + (BlockAllowFilter *)current {
@@ -21,105 +20,60 @@ static BlockAllowFilter *filterSingle;
     return filterSingle;
 }
 
+- (instancetype)init {
+    self = [super init];
+    if (self) {
+        _store = [MGBlockAllowFilterStore new];
+    }
+    return self;
+}
+
 - (BOOL)isInAllowListMode {
-    return [[NSUserDefaults standardUserDefaults] boolForKey:KEY_IS_IN_ALLOW_MODE];
+    return _store.isInAllowListMode;
 }
 
 - (void)setIsInAllowListMode:(BOOL)isInAllowListMode {
-    [[NSUserDefaults standardUserDefaults] setBool:isInAllowListMode forKey:KEY_IS_IN_ALLOW_MODE];
-    [[NSUserDefaults standardUserDefaults] synchronize];
+    _store.isInAllowListMode = isInAllowListMode;
 }
 
 - (NSArray *)blockList {
-    return [[NSUserDefaults standardUserDefaults] arrayForKey:KEY_BLOCK_LIST];
+    return _store.blockList;
 }
 
 - (void)setBlockList:(NSArray *)blockList {
-    [[NSUserDefaults standardUserDefaults] setObject:blockList
-                                              forKey:KEY_BLOCK_LIST];
-    [[NSUserDefaults standardUserDefaults] synchronize];
+    _store.blockList = blockList;
 }
 
 - (NSString *)blockListText {
-    NSArray *list = [self blockList];
-    if (list) {
-        return [list componentsJoinedByString:@"\n"];
-    } else {
-        return @"";
-    }
+    return _store.blockListText;
 }
 
 - (void)setBlockListText:(NSString *)blockListText {
-    NSMutableArray *a = [NSMutableArray new];
-    for (NSString *text in [blockListText componentsSeparatedByCharactersInSet:[NSCharacterSet characterSetWithCharactersInString:@"\n"]]) {
-        NSString *trimed = [text stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceCharacterSet]];
-        if (trimed.length > 0) {
-            [a addObject:trimed];
-        }
-        
-    }
-    self.blockList = a;
+    _store.blockListText = blockListText;
 }
 
 - (NSArray *)allowList {
-    return [[NSUserDefaults standardUserDefaults] arrayForKey:KEY_ALLOW_LIST];
+    return _store.allowList;
 }
 
 - (void)setAllowList:(NSArray *)allowList {
-    [[NSUserDefaults standardUserDefaults] setObject:allowList
-                                              forKey:KEY_ALLOW_LIST];
-    [[NSUserDefaults standardUserDefaults] synchronize];
+    _store.allowList = allowList;
 }
 
 - (NSString *)allowListText {
-    NSArray *list = [self allowList];
-    if (list) {
-        return [list componentsJoinedByString:@"\n"];
-    } else {
-        return @"";
-    }
+    return _store.allowListText;
 }
 
 - (void)setAllowListText:(NSString *)allowListText {
-    NSMutableArray *a = [NSMutableArray new];
-    for (NSString *text in [allowListText componentsSeparatedByCharactersInSet:[NSCharacterSet characterSetWithCharactersInString:@"\n"]]) {
-        NSString *trimed = [text stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceCharacterSet]];
-        if (trimed.length > 0) {
-            [a addObject:trimed];
-        }
-        
-    }
-    self.allowList = a;
-}
-
-- (BOOL)bundleName:(NSString *)bundleName fitWithRules:(NSArray *)rules {
-    for (NSString *filter in rules) {
-        NSPredicate *pred = [NSPredicate predicateWithFormat:@"self LIKE %@", [filter lowercaseString]];
-        if ([pred evaluateWithObject:[bundleName lowercaseString]]) return YES;
-    }
-    return NO;
+    _store.allowListText = allowListText;
 }
 
 - (BOOL)shouldHookMouseEventForApp:(NSString *)bundleName {
-    if ([self isInAllowListMode]) {
-        return [self bundleName:bundleName fitWithRules:self.allowList];
-    } else {
-        return ![self bundleName:bundleName fitWithRules:self.blockList];
-    }
+    return [_store shouldHookMouseEventForApp:bundleName];
 }
 
 - (void)compatibleProcedureWithPreviousVersionBlockRules {
-    NSString *s = [[NSUserDefaults standardUserDefaults] stringForKey:@"blockFilter"];
-    if (s) {
-        self.isInAllowListMode = NO;
-        self.blockListText = [s stringByReplacingOccurrencesOfString:@"|" withString:@"\n"];
-        [[NSUserDefaults standardUserDefaults] removeObjectForKey:@"blockFilter"];
-        [[NSUserDefaults standardUserDefaults] synchronize];
-        
-    } else {
-        //nothing
-    }
+    [_store compatibleProcedureWithPreviousVersionBlockRules];
 }
-
 
 @end

@@ -7,103 +7,90 @@
 //
 
 #import "AppleScriptsList.h"
+#import "MacGesture-Swift.h"
 
-@implementation AppleScriptsList
+@implementation AppleScriptsList {
+    MGAppleScriptsStore *_store;
+}
 
 // From http://stackoverflow.com/questions/7997594/singleton-with-arc
 + (AppleScriptsList *)sharedAppleScriptsList {
     static dispatch_once_t pred;
     static AppleScriptsList *sharedInstance = nil;
     dispatch_once(&pred, ^{
-        sharedInstance = [[super alloc] init];
+        sharedInstance = [[self alloc] init];
     });
     return sharedInstance;
 }
 
 - (void)reInit {
-    [_appleScriptsList removeAllObjects];
+    [_store reInit];
 }
 
 - (instancetype)init {
     self = [super init];
     if (self) {
-        NSData *data;
-        NSUserDefaults *userDefaults = [NSUserDefaults standardUserDefaults];
-        data = [userDefaults objectForKey:@"appleScripts"];
-        _appleScriptsList = [[NSMutableArray alloc] initWithArray:[NSKeyedUnarchiver unarchiveObjectWithData:data]];
-        if (_appleScriptsList == nil) {
-            _appleScriptsList = [[NSMutableArray alloc] init];
-        }
+        _store = [[MGAppleScriptsStore alloc] init];
     }
     
     return self;
 }
 
+- (NSMutableArray<NSMutableDictionary *> *)appleScriptsList {
+    return _store.appleScriptsList;
+}
+
+- (void)setAppleScriptsList:(NSMutableArray<NSMutableDictionary *> *)appleScriptsList {
+    _store.appleScriptsList = appleScriptsList ?: [NSMutableArray array];
+}
+
 - (NSData *)nsData {
-    return [NSKeyedArchiver archivedDataWithRootObject:_appleScriptsList];
+    return _store.nsData;
 }
 
 - (void)save {
-    NSUserDefaults *userDefaults = [NSUserDefaults standardUserDefaults];
-    [userDefaults setObject:self.nsData forKey:@"appleScripts"];
-    [userDefaults synchronize];
+    [_store save];
 }
 
 - (NSInteger)count {
-    return [_appleScriptsList count];
+    return _store.count;
 }
 
 - (NSString *)titleAtIndex:(NSUInteger)index {
-    return _appleScriptsList[index][@"title"];
+    return [_store titleAtIndex:(NSInteger)index];
 }
 
 - (NSString *)scriptAtIndex:(NSUInteger)index {
-    return _appleScriptsList[index][@"script"];
+    return [_store scriptAtIndex:(NSInteger)index];
 }
 
 - (NSString *)idAtIndex:(NSUInteger)index {
-    return _appleScriptsList[index][@"id"];
+    return [_store idAtIndex:(NSInteger)index];
 }
 
 - (NSString *)getScriptById:(NSString *)id {
-    for (NSMutableDictionary *dict in _appleScriptsList) {
-        if ([dict[@"id"] isEqualToString:id]) {
-            return dict[@"script"];
-        }
-    }
-    return @"";
+    return [_store getScriptById:id];
 }
 
 - (NSInteger)getIndexById:(NSString *)id {
-    NSInteger i = 0;
-    for (NSMutableDictionary *dict in _appleScriptsList) {
-        if ([dict[@"id"] isEqualToString:id]) {
-            return i;
-        }
-        i++;
-    }
-    return -1;
+    return [_store getIndexById:id];
 }
 
 - (void)setScriptAtIndex:(NSUInteger)index script:(NSString *)script {
-    _appleScriptsList[index][@"script"] = script;
+    [_store setScriptAtIndex:(NSInteger)index script:script];
 }
 
 - (void)setTitleAtIndex:(NSUInteger)index title:(NSString *)title {
-    _appleScriptsList[index][@"title"] = title;
+    [_store setTitleAtIndex:(NSInteger)index title:title];
 }
 
 - (void)addAppleScript:(NSString *)title
                 script:(NSString *)script {
-    NSMutableDictionary *array = [[NSMutableDictionary alloc] init];
-    array[@"title"] = title;
-    array[@"script"] = script;
-    array[@"id"] = [[NSProcessInfo processInfo] globallyUniqueString];
-    [_appleScriptsList addObject:array];
+    [_store addAppleScript:title script:script];
 }
 
 - (void)removeAtIndex:(NSUInteger)index {
-    [_appleScriptsList removeObjectAtIndex:index];
+    [_store removeAtIndex:(NSInteger)index];
 }
 
 @end

@@ -250,8 +250,8 @@
 /* Class = "NSMenu"; title = "Help"; ObjectID = "491"; */
 "491.title" = "Nápověda";
 
-/* Class = "NSMenuItem"; title = "MacGesture Help"; ObjectID = "492"; */
-"492.title" = "Nápověda MacGesture";
+/* Class = "NSMenuItem"; title = "MacGestureStudio Help"; ObjectID = "492"; */
+"492.title" = "Nápověda MacGestureStudio";
 
 /* Class = "NSMenuItem"; title = "Text"; ObjectID = "496"; */
 "496.title" = "Text";
@@ -316,14 +316,14 @@
 /* Class = "NSMenuItem"; title = "Find and Replace…"; ObjectID = "534"; */
 "534.title" = "Najít a nahradit…";
 
-/* Class = "NSMenuItem"; title = "MacGesture"; ObjectID = "56"; */
-"56.title" = "MacGesture";
+/* Class = "NSMenuItem"; title = "MacGestureStudio"; ObjectID = "56"; */
+"56.title" = "MacGestureStudio";
 
-/* Class = "NSMenu"; title = "MacGesture"; ObjectID = "57"; */
-"57.title" = "MacGesture";
+/* Class = "NSMenu"; title = "MacGestureStudio"; ObjectID = "57"; */
+"57.title" = "MacGestureStudio";
 
-/* Class = "NSMenuItem"; title = "About MacGesture"; ObjectID = "58"; */
-"58.title" = "O MacGesture";
+/* Class = "NSMenuItem"; title = "About MacGestureStudio"; ObjectID = "58"; */
+"58.title" = "O MacGestureStudio";
 
 /* Class = "NSMenuItem"; title = "Close"; ObjectID = "73"; */
 "73.title" = "Zavřít";

@@ -17,6 +17,10 @@
 @interface AppPrefsWindowController () <WKNavigationDelegate>
 
 @property (nonatomic, strong) AppPickerWindowController *pickerWindowController;
+@property (nonatomic, strong) NSPopover *gestureBuilderPopover;
+@property (nonatomic, weak) NSTextField *gestureBuilderPreviewLabel;
+@property (nonatomic, weak) NSView *gestureCaptureView;
+@property (nonatomic) NSInteger gestureBuilderRow;
 
 @end
 
@@ -26,6 +30,15 @@
 @end
 
 @interface VerticalTextFieldCell: NSTextFieldCell @end
+
+@interface MGGestureCaptureView: NSView
+
+@property (nonatomic, copy) NSString *capturedGesture;
+@property (nonatomic, copy) void (^gestureChangedHandler)(NSString *gesture);
+
+- (void)clearPath;
+
+@end
 
 #pragma mark -
 #pragma mark Preferences controller Implementation
@@ -47,6 +60,9 @@ static NSArray<id> *previewPositions;
 static NSUserDefaults *defaults;
 
 #define MacGestureRuleDataType @"MacGestureRuleDataType"
+
+static NSString * const MGGestureBuilderDeleteLastCommand = @"deleteLast";
+static NSString * const MGGestureBuilderClearCommand = @"clear";
 
 static NSArray *exampleAppleScripts;
 static BOOL isBigSur = NO;
@@ -318,6 +334,20 @@ static BOOL isBigSur = NO;
     [[RulesList sharedRulesList] reInit];
     [[RulesList sharedRulesList] save];
     [_rulesTableView reloadData];
+}
+
+- (NSDictionary<NSString *, NSString *> *)gestureDescriptions {
+    return @{
+        @"U": NSLocalizedString(@"Move Up", nil),
+        @"L": NSLocalizedString(@"Move Left", nil),
+        @"D": NSLocalizedString(@"Move Down", nil),
+        @"R": NSLocalizedString(@"Move Right", nil),
+        @"Z": NSLocalizedString(@"Left Button", nil),
+        @"u": NSLocalizedString(@"Wheel Up", nil),
+        @"d": NSLocalizedString(@"Wheel Down", nil),
+        @"?": NSLocalizedString(@"Any single gesture", nil),
+        @"*": NSLocalizedString(@"Any gesture sequence", nil),
+    };
 }
 
 - (NSString *)toolbarImageNameAdjusted:(NSString *)originalName {
@@ -892,6 +922,171 @@ static NSString *currentScriptId = nil;
     }
 }
 
+- (NSButton *)gestureBuilderButtonWithTitle:(NSString *)title
+                                      token:(NSString *)token
+                                      frame:(NSRect)frame {
+    NSButton *button = [NSButton buttonWithTitle:title
+                                          target:self
+                                          action:@selector(gestureBuilderButtonPressed:)];
+    button.frame = frame;
+    button.identifier = token;
+    button.bezelStyle = NSBezelStyleRounded;
+    button.toolTip = [self gestureDescriptions][token] ?: title;
+    return button;
+}
+
+- (NSView *)gestureBuilderCellForColumn:(NSTableColumn *)column
+                                    row:(NSInteger)row
+                                enabled:(BOOL)isEnabled {
+    CGFloat width = MAX(column.width, 96);
+    NSView *container = [[NSView alloc] initWithFrame:NSMakeRect(0, 0, width, 36)];
+
+    CGFloat editButtonWidth = 58;
+    NSTextField *previewLabel = [NSTextField new];
+    previewLabel.frame = NSMakeRect(0, 7, width - editButtonWidth - 6, 22);
+    previewLabel.autoresizingMask = NSViewWidthSizable;
+    previewLabel.bezeled = NO;
+    previewLabel.drawsBackground = NO;
+    previewLabel.editable = NO;
+    previewLabel.selectable = NO;
+    previewLabel.enabled = isEnabled;
+    previewLabel.lineBreakMode = NSLineBreakByTruncatingTail;
+    previewLabel.font = [NSFont userFixedPitchFontOfSize:13];
+
+    NSString *gesture = [[RulesList sharedRulesList] directionAtIndex:row];
+    previewLabel.stringValue = gesture.length ? gesture : NSLocalizedString(@"No gesture", nil);
+    previewLabel.toolTip = [self gestureHelpTextForGesture:gesture];
+    [container addSubview:previewLabel];
+
+    NSButton *editButton = [NSButton buttonWithTitle:NSLocalizedString(@"Record", nil)
+                                             target:self
+                                             action:@selector(openGestureBuilder:)];
+    editButton.frame = NSMakeRect(width - editButtonWidth, 5, editButtonWidth, 26);
+    editButton.autoresizingMask = NSViewMinXMargin;
+    editButton.bezelStyle = NSBezelStyleRounded;
+    editButton.enabled = isEnabled;
+    editButton.tag = row;
+    editButton.toolTip = NSLocalizedString(@"Record gesture with the mouse", nil);
+    [container addSubview:editButton];
+
+    return container;
+}
+
+- (void)openGestureBuilder:(NSButton *)sender {
+    NSInteger row = sender.tag;
+    if (row < 0 || row >= [[RulesList sharedRulesList] count]) return;
+
+    self.gestureBuilderRow = row;
+
+    NSViewController *contentController = [NSViewController new];
+    contentController.view = [self gestureBuilderViewForRow:row];
+
+    NSPopover *popover = [NSPopover new];
+    popover.behavior = NSPopoverBehaviorTransient;
+    popover.contentViewController = contentController;
+    self.gestureBuilderPopover = popover;
+
+    NSRect anchorRect = NSMakeRect(NSMidX(sender.bounds) + 150, NSMidY(sender.bounds), 1, 1);
+    [popover showRelativeToRect:anchorRect ofView:sender preferredEdge:NSRectEdgeMaxY];
+}
+
+- (NSView *)gestureBuilderViewForRow:(NSInteger)row {
+    NSView *view = [[NSView alloc] initWithFrame:NSMakeRect(0, 0, 340, 268)];
+
+    NSTextField *titleLabel = [NSTextField labelWithString:NSLocalizedString(@"Record Gesture", nil)];
+    titleLabel.frame = NSMakeRect(20, 232, 300, 20);
+    titleLabel.font = [NSFont boldSystemFontOfSize:13];
+    [view addSubview:titleLabel];
+
+    NSTextField *previewLabel = [NSTextField labelWithString:@""];
+    previewLabel.frame = NSMakeRect(20, 204, 300, 22);
+    previewLabel.font = [NSFont userFixedPitchFontOfSize:15];
+    previewLabel.lineBreakMode = NSLineBreakByTruncatingTail;
+    self.gestureBuilderPreviewLabel = previewLabel;
+    [view addSubview:previewLabel];
+
+    MGGestureCaptureView *captureView =
+        [[MGGestureCaptureView alloc] initWithFrame:NSMakeRect(20, 62, 300, 132)];
+    captureView.capturedGesture = [[RulesList sharedRulesList] directionAtIndex:row] ?: @"";
+    self.gestureCaptureView = captureView;
+
+    __weak typeof(self) weakSelf = self;
+    captureView.gestureChangedHandler = ^(NSString *gesture) {
+        AppPrefsWindowController *strongSelf = weakSelf;
+        if (!strongSelf) return;
+
+        NSInteger builderRow = strongSelf.gestureBuilderRow;
+        if (builderRow < 0 || builderRow >= [[RulesList sharedRulesList] count]) return;
+
+        [[RulesList sharedRulesList] setDirection:gesture atIndex:builderRow];
+        [strongSelf.rulesTableView reloadData];
+        [strongSelf refreshGestureBuilderPreview];
+    };
+    [view addSubview:captureView];
+
+    NSButton *deleteButton = [self gestureBuilderButtonWithTitle:NSLocalizedString(@"Delete", nil)
+                                                           token:MGGestureBuilderDeleteLastCommand
+                                                           frame:NSMakeRect(20, 10, 84, 28)];
+    deleteButton.toolTip = NSLocalizedString(@"Delete last gesture step", nil);
+    [view addSubview:deleteButton];
+
+    NSButton *clearButton = [self gestureBuilderButtonWithTitle:NSLocalizedString(@"Clear", nil)
+                                                          token:MGGestureBuilderClearCommand
+                                                          frame:NSMakeRect(110, 10, 84, 28)];
+    clearButton.toolTip = NSLocalizedString(@"Clear gesture", nil);
+    [view addSubview:clearButton];
+
+    NSButton *doneButton = [NSButton buttonWithTitle:NSLocalizedString(@"Done", nil)
+                                             target:self
+                                             action:@selector(closeGestureBuilder:)];
+    doneButton.frame = NSMakeRect(236, 10, 84, 28);
+    doneButton.bezelStyle = NSBezelStyleRounded;
+    [view addSubview:doneButton];
+
+    [self refreshGestureBuilderPreview];
+    return view;
+}
+
+- (void)gestureBuilderButtonPressed:(NSButton *)sender {
+    NSInteger row = self.gestureBuilderRow;
+    if (row < 0 || row >= [[RulesList sharedRulesList] count]) return;
+
+    NSString *commandOrToken = sender.identifier;
+    NSString *gesture = [[RulesList sharedRulesList] directionAtIndex:row] ?: @"";
+
+    if ([commandOrToken isEqualToString:MGGestureBuilderDeleteLastCommand]) {
+        if (gesture.length > 0) gesture = [gesture substringToIndex:gesture.length - 1];
+    } else if ([commandOrToken isEqualToString:MGGestureBuilderClearCommand]) {
+        gesture = @"";
+    }
+
+    [[RulesList sharedRulesList] setDirection:gesture atIndex:row];
+    [(MGGestureCaptureView *)self.gestureCaptureView clearPath];
+    [(MGGestureCaptureView *)self.gestureCaptureView setCapturedGesture:gesture];
+    [_rulesTableView reloadData];
+    [self refreshGestureBuilderPreview];
+}
+
+- (void)refreshGestureBuilderPreview {
+    NSInteger row = self.gestureBuilderRow;
+    if (!self.gestureBuilderPreviewLabel ||
+        row < 0 ||
+        row >= [[RulesList sharedRulesList] count]) {
+        return;
+    }
+
+    NSString *gesture = [[RulesList sharedRulesList] directionAtIndex:row];
+    NSString *preview = gesture.length ? gesture : NSLocalizedString(@"No gesture", nil);
+    self.gestureBuilderPreviewLabel.stringValue =
+        [NSString stringWithFormat:@"%@ %@", NSLocalizedString(@"Current:", nil), preview];
+    self.gestureBuilderPreviewLabel.toolTip = [self gestureHelpTextForGesture:gesture];
+}
+
+- (void)closeGestureBuilder:(id)sender {
+    [self.gestureBuilderPopover close];
+    self.gestureBuilderPopover = nil;
+}
+
 - (NSView *)tableViewForRulesColumn:(NSTableColumn *)column row:(NSInteger)row {
 
     NSView *result = nil;
@@ -903,11 +1098,14 @@ static NSString *currentScriptId = nil;
         @{ @"Gesture": @1, @"Filter": @2, @"Note": @3, @"Action": @4, @"TriggerOnEveryMatch": @5 };
     NSInteger thisColumn = columns[column.identifier].integerValue;
 
-    if (thisColumn >= 1 && thisColumn <= 3) { // Gesture, Filter, Note
+    if (thisColumn == 1) { // Gesture
+
+        result = [self gestureBuilderCellForColumn:column row:row enabled:isEnabled];
+
+    } else if (thisColumn >= 2 && thisColumn <= 3) { // Filter, Note
 
         NSString *stringValue = nil;
-        if      (thisColumn == 1) stringValue = [rulesList directionAtIndex:row];
-        else if (thisColumn == 2) stringValue = [rulesList filterAtIndex:row];
+        if      (thisColumn == 2) stringValue = [rulesList filterAtIndex:row];
         else if (thisColumn == 3) stringValue = [rulesList noteAtIndex:row];
 
         NSTextField *textField = [NSTextField new];
@@ -918,10 +1116,6 @@ static NSString *currentScriptId = nil;
         textField.bezeled = NO;
         textField.drawsBackground = NO;
         textField.stringValue = stringValue;
-        if (thisColumn == 1) {
-            textField.placeholderString = @"ULDRZud?*";
-            textField.toolTip = [self gestureHelpTextForGesture:stringValue];
-        }
         textField.enabled = isEnabled;
         textField.identifier = column.identifier;
         textField.delegate = self;
@@ -988,17 +1182,7 @@ static NSString *currentScriptId = nil;
 }
 
 - (NSString *)gestureHelpTextForGesture:(NSString *)gesture {
-    NSDictionary<NSString *, NSString *> *gestureDescriptions = @{
-        @"U": NSLocalizedString(@"Move Up", nil),
-        @"L": NSLocalizedString(@"Move Left", nil),
-        @"D": NSLocalizedString(@"Move Down", nil),
-        @"R": NSLocalizedString(@"Move Right", nil),
-        @"Z": NSLocalizedString(@"Left Button", nil),
-        @"u": NSLocalizedString(@"Wheel Up", nil),
-        @"d": NSLocalizedString(@"Wheel Down", nil),
-        @"?": NSLocalizedString(@"Any single gesture", nil),
-        @"*": NSLocalizedString(@"Any gesture sequence", nil),
-    };
+    NSDictionary<NSString *, NSString *> *gestureDescriptions = [self gestureDescriptions];
 
     NSMutableArray<NSString *> *parts = [NSMutableArray array];
     for (NSUInteger i = 0; i < gesture.length; i++) {
@@ -1058,6 +1242,129 @@ static NSString *currentScriptId = nil;
     }
 
     decisionHandler(action);
+}
+
+@end
+
+#pragma mark -
+#pragma mark Gesture capture view
+
+@implementation MGGestureCaptureView {
+    NSMutableArray<NSValue *> *_points;
+    NSPoint _lastLocation;
+}
+
+- (instancetype)initWithFrame:(NSRect)frameRect {
+    self = [super initWithFrame:frameRect];
+    if (self) {
+        _points = [NSMutableArray array];
+        _capturedGesture = @"";
+        self.wantsLayer = YES;
+    }
+    return self;
+}
+
+- (BOOL)acceptsFirstMouse:(NSEvent *)event {
+    return YES;
+}
+
+- (BOOL)isFlipped {
+    return YES;
+}
+
+- (void)setCapturedGesture:(NSString *)capturedGesture {
+    _capturedGesture = [capturedGesture copy] ?: @"";
+    [self setNeedsDisplay:YES];
+}
+
+- (void)clearPath {
+    [_points removeAllObjects];
+    [self setNeedsDisplay:YES];
+}
+
+- (void)notifyGestureChanged {
+    if (self.gestureChangedHandler) {
+        self.gestureChangedHandler(self.capturedGesture ?: @"");
+    }
+}
+
+- (void)appendGestureToken:(NSString *)token allowSameDirection:(BOOL)allowSameDirection {
+    NSString *gesture = self.capturedGesture ?: @"";
+    NSString *lastToken = gesture.length ? [gesture substringFromIndex:gesture.length - 1] : @"";
+    if (!allowSameDirection && [lastToken isEqualToString:token]) return;
+
+    self.capturedGesture = [gesture stringByAppendingString:token];
+    [self notifyGestureChanged];
+}
+
+- (void)mouseDown:(NSEvent *)event {
+    self.capturedGesture = @"";
+    [_points removeAllObjects];
+    _lastLocation = [self convertPoint:event.locationInWindow fromView:nil];
+    [_points addObject:[NSValue valueWithPoint:_lastLocation]];
+    [self setNeedsDisplay:YES];
+}
+
+- (void)mouseDragged:(NSEvent *)event {
+    NSPoint newLocation = [self convertPoint:event.locationInWindow fromView:nil];
+    [_points addObject:[NSValue valueWithPoint:newLocation]];
+
+    double deltaX = newLocation.x - _lastLocation.x;
+    double deltaY = _lastLocation.y - newLocation.y;
+    double absX = fabs(deltaX);
+    double absY = fabs(deltaY);
+    double threshold = [[NSUserDefaults standardUserDefaults] doubleForKey:@"directionDetectionThreshold"];
+    if (absX + absY < threshold) {
+        [self setNeedsDisplay:YES];
+        return;
+    }
+
+    _lastLocation = newLocation;
+
+    if (absX > absY) {
+        [self appendGestureToken:(deltaX > 0) ? @"R" : @"L" allowSameDirection:NO];
+    } else {
+        [self appendGestureToken:(deltaY > 0) ? @"U" : @"D" allowSameDirection:NO];
+    }
+    [self setNeedsDisplay:YES];
+}
+
+- (void)scrollWheel:(NSEvent *)event {
+    if (fabs(event.scrollingDeltaY) < 1) return;
+    [self appendGestureToken:(event.scrollingDeltaY > 0) ? @"u" : @"d" allowSameDirection:YES];
+}
+
+- (void)drawRect:(NSRect)dirtyRect {
+    [super drawRect:dirtyRect];
+
+    NSBezierPath *background = [NSBezierPath bezierPathWithRoundedRect:self.bounds xRadius:8 yRadius:8];
+    [[NSColor colorWithWhite:0.16 alpha:1.0] setFill];
+    [background fill];
+
+    [[NSColor colorWithWhite:0.34 alpha:1.0] setStroke];
+    [background setLineWidth:1];
+    [background stroke];
+
+    if (_points.count > 1) {
+        NSBezierPath *path = [NSBezierPath bezierPath];
+        [path moveToPoint:_points.firstObject.pointValue];
+        for (NSUInteger i = 1; i < _points.count; i++) {
+            [path lineToPoint:_points[i].pointValue];
+        }
+        [[NSColor selectedControlColor] setStroke];
+        path.lineWidth = 3;
+        [path stroke];
+    } else {
+        NSString *message = NSLocalizedString(@"Drag a gesture here", nil);
+        NSDictionary *attributes = @{
+            NSForegroundColorAttributeName: [NSColor colorWithWhite:0.72 alpha:1.0],
+            NSFontAttributeName: [NSFont systemFontOfSize:13],
+        };
+        NSSize size = [message sizeWithAttributes:attributes];
+        NSPoint point = NSMakePoint((NSWidth(self.bounds) - size.width) / 2,
+                                    (NSHeight(self.bounds) - size.height) / 2);
+        [message drawAtPoint:point withAttributes:attributes];
+    }
 }
 
 @end

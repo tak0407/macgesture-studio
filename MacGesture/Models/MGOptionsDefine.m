@@ -1,81 +1,62 @@
 
 #import "MGOptionsDefine.h"
+#import "MacGesture-Swift.h"
 
 @implementation MGOptionsDefine
 
-static NSUserDefaults *defaults;
+static MGOptionsStore *store;
 
 + (void)load
 {
-    defaults = [NSUserDefaults standardUserDefaults];
+    store = [MGOptionsStore new];
 }
 
 + (void)setLineColor:(NSColor *)color {
-    NSData *colorData = [NSKeyedArchiver archivedDataWithRootObject:color];
-    [defaults setObject:colorData forKey:OPTIONS_LINE_COLOR_ID];
+    [store setLineColor:color];
 }
 
 + (NSColor *)getLineColor {
-    NSData *colorData = [defaults objectForKey:OPTIONS_LINE_COLOR_ID];
-    if (!colorData) return [self defaultColor];
-    NSColor *color = [NSKeyedUnarchiver unarchiveObjectWithData:colorData];
-    return color ?: [self defaultColor];
+    return [store lineColor];
 }
 
 + (void)setPreviewColor:(NSColor *)color {
-    NSData *colorData = [NSKeyedArchiver archivedDataWithRootObject:color];
-    [defaults setObject:colorData forKey:OPTIONS_PREVIEW_COLOR_ID];
+    [store setPreviewColor:color];
 }
 
 + (NSColor *)getPreviewColor {
-    NSData *colorData = [defaults objectForKey:OPTIONS_PREVIEW_COLOR_ID];
-    if (!colorData) return [self defaultColor];
-    NSColor *color = [NSKeyedUnarchiver unarchiveObjectWithData:colorData];
-    return color ?: [self defaultColor];
+    return [store previewColor];
 }
 
 + (void)setPreviewBgColor:(NSColor *)color {
-    NSData *colorData = [NSKeyedArchiver archivedDataWithRootObject:color];
-    [defaults setObject:colorData forKey:OPTIONS_PREVIEW_BG_COLOR_ID];
+    [store setPreviewBgColor:color];
 }
 
 + (NSColor *)getPreviewBgColor {
-    NSData *colorData = [defaults objectForKey:OPTIONS_PREVIEW_BG_COLOR_ID];
-    if (!colorData) return [self defaultColor];
-    NSColor *color = [NSKeyedUnarchiver unarchiveObjectWithData:colorData];
-    return color ?: [self defaultBgColor];
+    return [store previewBgColor];
 }
 
 + (void)setNoteColor:(NSColor *)color {
-    NSData *colorData = [NSKeyedArchiver archivedDataWithRootObject:color];
-    [defaults setObject:colorData forKey:OPTIONS_NOTE_COLOR_ID];
+    [store setNoteColor:color];
 }
 
 + (NSColor *)getNoteColor {
-    NSData *colorData = [defaults objectForKey:OPTIONS_NOTE_COLOR_ID];
-    if (!colorData) return [self defaultColor];
-    NSColor *color = [NSKeyedUnarchiver unarchiveObjectWithData:colorData];
-    return color ?: [self defaultColor];
+    return [store noteColor];
 }
 
 + (void)setNoteBgColor:(NSColor *)color {
-    NSData *colorData = [NSKeyedArchiver archivedDataWithRootObject:color];
-    [defaults setObject:colorData forKey:OPTIONS_NOTE_BG_COLOR_ID];
+    [store setNoteBgColor:color];
 }
 
 + (NSColor *)getNoteBgColor {
-    NSData *colorData = [defaults objectForKey:OPTIONS_NOTE_BG_COLOR_ID];
-    if (!colorData) return [self defaultColor];
-    NSColor *color = [NSKeyedUnarchiver unarchiveObjectWithData:colorData];
-    return color ?: [self defaultBgColor];
+    return [store noteBgColor];
 }
 
 + (void)setPreviewPosition:(MGPreviewPosition)position {
-    [defaults setInteger:position forKey:OPTIONS_PREVIEW_POSITION];
+    [store setPreviewPosition:position];
 }
 
 + (MGPreviewPosition)getPreviewPosition {
-    MGPreviewPosition position = [defaults integerForKey:OPTIONS_PREVIEW_POSITION];
+    MGPreviewPosition position = (MGPreviewPosition)[store previewPosition];
     return (position != 0) ? position : MGPreviewPositionCenter;
 }
 

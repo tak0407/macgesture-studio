@@ -10,6 +10,14 @@
 		0681E208290D3AAB00A17715 /* Sparkle in Frameworks */ = {isa = PBXBuildFile; productRef = 0681E207290D3AAB00A17715 /* Sparkle */; };
 		0681E20B290D3AC600A17715 /* ShortcutRecorder in Frameworks */ = {isa = PBXBuildFile; productRef = 0681E20A290D3AC600A17715 /* ShortcutRecorder */; };
 		06B87A1A27383985003239A5 /* Foundation+BetterNSCopying.m in Sources */ = {isa = PBXBuildFile; fileRef = 06B87A1827383985003239A5 /* Foundation+BetterNSCopying.m */; };
+		0C0DE0010000000000000001 /* MGWildcardMatcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C0DE0000000000000000001 /* MGWildcardMatcher.swift */; };
+		0C0DE0030000000000000001 /* WildcardMatcherTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C0DE0020000000000000001 /* WildcardMatcherTests.swift */; };
+		0C0DE0070000000000000001 /* MGBlockAllowFilterStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C0DE0060000000000000001 /* MGBlockAllowFilterStore.swift */; };
+		0C0DE0090000000000000001 /* BlockAllowFilterStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C0DE0080000000000000001 /* BlockAllowFilterStoreTests.swift */; };
+		0C0DE00B0000000000000001 /* MGOptionsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C0DE00A0000000000000001 /* MGOptionsStore.swift */; };
+		0C0DE00D0000000000000001 /* OptionsStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C0DE00C0000000000000001 /* OptionsStoreTests.swift */; };
+		0C0DE00F0000000000000001 /* MGAppleScriptsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C0DE00E0000000000000001 /* MGAppleScriptsStore.swift */; };
+		0C0DE0110000000000000001 /* AppleScriptsStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C0DE0100000000000000001 /* AppleScriptsStoreTests.swift */; };
 		1381E4AC1824E7E800E815F5 /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1381E4AB1824E7E800E815F5 /* Cocoa.framework */; };
 		1381E4B81824E7E800E815F5 /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 1381E4B71824E7E800E815F5 /* main.m */; };
 		1381E4BF1824E7E800E815F5 /* AppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 1381E4BE1824E7E800E815F5 /* AppDelegate.m */; };
@@ -59,6 +67,16 @@
 /* Begin PBXFileReference section */
 		06B87A1827383985003239A5 /* Foundation+BetterNSCopying.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "Foundation+BetterNSCopying.m"; sourceTree = "<group>"; };
 		06B87A1927383985003239A5 /* Foundation+BetterNSCopying.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "Foundation+BetterNSCopying.h"; sourceTree = "<group>"; };
+		0C0DE0000000000000000001 /* MGWildcardMatcher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MGWildcardMatcher.swift; sourceTree = "<group>"; };
+		0C0DE0020000000000000001 /* WildcardMatcherTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WildcardMatcherTests.swift; sourceTree = "<group>"; };
+		0C0DE0040000000000000001 /* MacGesture-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "MacGesture-Bridging-Header.h"; sourceTree = "<group>"; };
+		0C0DE0050000000000000001 /* MacGestureTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MacGestureTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		0C0DE0060000000000000001 /* MGBlockAllowFilterStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MGBlockAllowFilterStore.swift; sourceTree = "<group>"; };
+		0C0DE0080000000000000001 /* BlockAllowFilterStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BlockAllowFilterStoreTests.swift; sourceTree = "<group>"; };
+		0C0DE00A0000000000000001 /* MGOptionsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MGOptionsStore.swift; sourceTree = "<group>"; };
+		0C0DE00C0000000000000001 /* OptionsStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OptionsStoreTests.swift; sourceTree = "<group>"; };
+		0C0DE00E0000000000000001 /* MGAppleScriptsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MGAppleScriptsStore.swift; sourceTree = "<group>"; };
+		0C0DE0100000000000000001 /* AppleScriptsStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppleScriptsStoreTests.swift; sourceTree = "<group>"; };
 		1381E4AB1824E7E800E815F5 /* Cocoa.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Cocoa.framework; path = System/Library/Frameworks/Cocoa.framework; sourceTree = SDKROOT; };
 		1381E4B31824E7E800E815F5 /* MacGesture-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "MacGesture-Info.plist"; sourceTree = "<group>"; };
 		1381E4B71824E7E800E815F5 /* main.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; lineEnding = 0; path = main.m; sourceTree = "<group>"; usesTabs = 0; };
@@ -166,6 +184,7 @@
 			isa = PBXGroup;
 			children = (
 				EF4E7293249AAF960095B982 /* MacGesture.app */,
+				0C0DE0050000000000000001 /* MacGestureTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -203,6 +222,7 @@
 			isa = PBXGroup;
 			children = (
 				EF4E72C5249ABAE00095B982 /* Config.xcconfig */,
+				0C0DE0040000000000000001 /* MacGesture-Bridging-Header.h */,
 				1381E4B31824E7E800E815F5 /* MacGesture-Info.plist */,
 				1381E4B71824E7E800E815F5 /* main.m */,
 			);
@@ -214,6 +234,10 @@
 			children = (
 				1381E4D01824E7E800E815F5 /* Supporting Files */,
 				1381E4D51824E7E800E815F5 /* MacGestureTests.m */,
+				0C0DE0100000000000000001 /* AppleScriptsStoreTests.swift */,
+				0C0DE0080000000000000001 /* BlockAllowFilterStoreTests.swift */,
+				0C0DE00C0000000000000001 /* OptionsStoreTests.swift */,
+				0C0DE0020000000000000001 /* WildcardMatcherTests.swift */,
 			);
 			path = MacGestureTests;
 			sourceTree = "<group>";
@@ -252,10 +276,13 @@
 				D0B19D471E384BAE00619F4A /* AppleScriptCommand.m */,
 				88331A391C9D22290064ADD5 /* AppleScriptsList.h */,
 				88331A3A1C9D22290064ADD5 /* AppleScriptsList.m */,
+				0C0DE00E0000000000000001 /* MGAppleScriptsStore.swift */,
 				3CDC5A614857FE77ADFEA4C8 /* BlockAllowFilter.h */,
 				3CDC55835ADD1CA85B9CCC91 /* BlockAllowFilter.m */,
+				0C0DE0060000000000000001 /* MGBlockAllowFilterStore.swift */,
 				3CDC56147BD933CE0A3EC116 /* MGOptionsDefine.h */,
 				3CDC5E8230A2649DBD0DE765 /* MGOptionsDefine.m */,
+				0C0DE00A0000000000000001 /* MGOptionsStore.swift */,
 				2641853CD8AE42C95077D980 /* RulesList.h */,
 				26418733B12703C123D16E95 /* RulesList.m */,
 			);
@@ -297,6 +324,7 @@
 				06B87A1827383985003239A5 /* Foundation+BetterNSCopying.m */,
 				2641846D9674154891849969 /* SRRecorderControlWithTagid.h */,
 				264180FBF385AF13387254C2 /* SRRecorderControlWithTagid.m */,
+				0C0DE0000000000000000001 /* MGWildcardMatcher.swift */,
 				26418C419A597E159158ED0D /* utils.h */,
 				26418F4D8FB5BC803E3EB850 /* utils.m */,
 			);
@@ -343,6 +371,7 @@
 			);
 			name = MacGestureTests;
 			productName = MacGestureTests;
+			productReference = 0C0DE0050000000000000001 /* MacGestureTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
 /* End PBXNativeTarget section */
@@ -454,9 +483,13 @@
 				26418E623E410EF207EFA2A8 /* RulesList.m in Sources */,
 				B6F75AE31BD65BDD00A8CF63 /* AppPickerWindowController.m in Sources */,
 				264183DA0542C17E1932F696 /* SRRecorderControlWithTagid.m in Sources */,
+				0C0DE00F0000000000000001 /* MGAppleScriptsStore.swift in Sources */,
+				0C0DE0010000000000000001 /* MGWildcardMatcher.swift in Sources */,
 				2641813EC194C60DC1B1806D /* utils.m in Sources */,
+				0C0DE0070000000000000001 /* MGBlockAllowFilterStore.swift in Sources */,
 				3CDC5543D4E5BD248515F7CA /* BlockAllowFilter.m in Sources */,
 				BB004AFF25BDA30300A7373F /* ComboColorWell.m in Sources */,
+				0C0DE00B0000000000000001 /* MGOptionsStore.swift in Sources */,
 				3CDC524D2930406CB9272085 /* MGOptionsDefine.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -466,6 +499,10 @@
 			buildActionMask = 2147483647;
 			files = (
 				1381E4D61824E7E800E815F5 /* MacGestureTests.m in Sources */,
+				0C0DE0110000000000000001 /* AppleScriptsStoreTests.swift in Sources */,
+				0C0DE0090000000000000001 /* BlockAllowFilterStoreTests.swift in Sources */,
+				0C0DE00D0000000000000001 /* OptionsStoreTests.swift in Sources */,
+				0C0DE0030000000000000001 /* WildcardMatcherTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -662,9 +699,11 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				CODE_SIGN_ENTITLEMENTS = "$(PRODUCT)/$(PRODUCT).entitlements";
 				CODE_SIGN_IDENTITY = "-";
 				COMBINE_HIDPI_IMAGES = YES;
+				DEFINES_MODULE = YES;
 				DEVELOPMENT_TEAM = "";
 				ENABLE_HARDENED_RUNTIME = NO;
 				INFOPLIST_FILE = "$(PRODUCT)/Supporting Files/$(PRODUCT)-Info.plist";
@@ -675,6 +714,8 @@
 				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE)";
 				PRODUCT_NAME = "$(PRODUCT)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
+				SWIFT_OBJC_BRIDGING_HEADER = "$(PRODUCT)/Supporting Files/MacGesture-Bridging-Header.h";
+				SWIFT_VERSION = 5.0;
 			};
 			name = Debug;
 		};
@@ -682,9 +723,11 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				CODE_SIGN_ENTITLEMENTS = "$(PRODUCT)/$(PRODUCT).entitlements";
 				CODE_SIGN_IDENTITY = "-";
 				COMBINE_HIDPI_IMAGES = YES;
+				DEFINES_MODULE = YES;
 				DEVELOPMENT_TEAM = "";
 				ENABLE_HARDENED_RUNTIME = NO;
 				INFOPLIST_FILE = "$(PRODUCT)/Supporting Files/$(PRODUCT)-Info.plist";
@@ -695,6 +738,8 @@
 				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE)";
 				PRODUCT_NAME = "$(PRODUCT)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
+				SWIFT_OBJC_BRIDGING_HEADER = "$(PRODUCT)/Supporting Files/MacGesture-Bridging-Header.h";
+				SWIFT_VERSION = 5.0;
 			};
 			name = Release;
 		};
@@ -710,6 +755,7 @@
 				INFOPLIST_FILE = "$(PRODUCT)Tests/Supporting Files/$(PRODUCT)Tests-Info.plist";
 				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE)Tests";
 				PRODUCT_NAME = "$(PRODUCT)Tests";
+				SWIFT_VERSION = 5.0;
 				TEST_HOST = "$(BUNDLE_LOADER)";
 				WRAPPER_EXTENSION = xctest;
 			};
@@ -727,6 +773,7 @@
 				INFOPLIST_FILE = "$(PRODUCT)Tests/Supporting Files/$(PRODUCT)Tests-Info.plist";
 				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE)Tests";
 				PRODUCT_NAME = "$(PRODUCT)Tests";
+				SWIFT_VERSION = 5.0;
 				TEST_HOST = "$(BUNDLE_LOADER)";
 				WRAPPER_EXTENSION = xctest;
 			};

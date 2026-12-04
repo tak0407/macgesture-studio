@@ -52,8 +52,8 @@
 /* Class = "NSButtonCell"; title = "Reset Defaults"; ObjectID = "9qA-nt-g9l"; */
 "9qA-nt-g9l.title" = "Reset Defaults";
 
-/* Class = "NSTextFieldCell"; title = "MacGesture"; ObjectID = "9qO-sE-SpO"; */
-"9qO-sE-SpO.title" = "MacGesture";
+/* Class = "NSTextFieldCell"; title = "MacGestureStudio"; ObjectID = "9qO-sE-SpO"; */
+"9qO-sE-SpO.title" = "MacGestureStudio";
 
 /* Class = "NSMenuItem"; title = "Load Example"; ObjectID = "adc-de-fgh"; */
 "adc-de-fgh.title" = "Load Example";

@@ -144,3 +144,51 @@
 
 /* No comment provided by engineer. */
 "Wheel Up" = "Wheel Up";
+
+/* No comment provided by engineer. */
+"Any" = "Any";
+
+/* No comment provided by engineer. */
+"Build Gesture" = "Build Gesture";
+
+/* No comment provided by engineer. */
+"Clear" = "Clear";
+
+/* No comment provided by engineer. */
+"Clear gesture" = "Clear gesture";
+
+/* No comment provided by engineer. */
+"Delete" = "Delete";
+
+/* No comment provided by engineer. */
+"Delete last gesture step" = "Delete last gesture step";
+
+/* No comment provided by engineer. */
+"Done" = "Done";
+
+/* No comment provided by engineer. */
+"Edit" = "Edit";
+
+/* No comment provided by engineer. */
+"Edit gesture visually" = "Edit gesture visually";
+
+/* No comment provided by engineer. */
+"No gesture" = "No gesture";
+
+/* No comment provided by engineer. */
+"Sequence" = "Sequence";
+
+/* No comment provided by engineer. */
+"Current:" = "Current:";
+
+/* No comment provided by engineer. */
+"Drag a gesture here" = "Drag a gesture here";
+
+/* No comment provided by engineer. */
+"Record" = "Record";
+
+/* No comment provided by engineer. */
+"Record Gesture" = "Record Gesture";
+
+/* No comment provided by engineer. */
+"Record gesture with the mouse" = "Record gesture with the mouse";

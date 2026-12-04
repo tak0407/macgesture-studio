@@ -1,6 +1,7 @@
 
 #import <Cocoa/Cocoa.h>
 #import "utils.h"
+#import "MacGesture-Swift.h"
 
 NSString *frontBundleName(void) {
     NSRunningApplication *runningApp = [[NSWorkspace sharedWorkspace] frontmostApplication];
@@ -12,35 +13,11 @@ NSString *frontBundleName(void) {
 }
 
 BOOL wildcardArray(NSString *bundleName, NSArray *wildFilters, BOOL ignoreCase) {
-    if (ignoreCase) {
-        bundleName = [bundleName lowercaseString];
-    }
-    BOOL result = NO;
-    for (NSString *filter in wildFilters) {
-        NSString *wildcard = filter;
-        if (ignoreCase) {
-            wildcard = [filter lowercaseString];
-        }
-        BOOL negate = NO;
-        if([wildcard hasPrefix:@"!"]) {
-            negate = YES;
-            wildcard = [wildcard substringFromIndex:1];
-        }
-        NSPredicate *pred = [NSPredicate predicateWithFormat:@"self LIKE %@", wildcard];
-        BOOL match = [pred evaluateWithObject:bundleName];
-        if (match && !negate) {
-            result = YES;
-        } else if (match && negate) {
-            result = NO;
-        }
-    }
-    return result;
+    return [MGWildcardMatcher matchesValue:bundleName filters:wildFilters ignoreCase:ignoreCase];
 }
 
 BOOL wildcardString(NSString *bundleName, NSString *wildFilter, BOOL ignoreCase) {
-    NSArray *filterArray = [wildFilter componentsSeparatedByCharactersInSet:
-                            [NSCharacterSet characterSetWithCharactersInString:@"|\n"]];
-    return wildcardArray(bundleName, filterArray, ignoreCase);
+    return [MGWildcardMatcher matchesValue:bundleName filterExpression:wildFilter ignoreCase:ignoreCase];
 }
 
 @implementation NSArray (Utils)
